@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.DS_Store
+.env*
+!.env.example
+runtime/
+data/real/*.xlsx
+data/real/*.zip
+*.duckdb*
+automation/.n8n/

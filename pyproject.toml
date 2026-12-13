@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "insightflow"
+version = "1.0.0"
+description = "Auditable retail analytics, SQL exploration and automated management reporting"
+requires-python = ">=3.11"
+dependencies = ["pandas>=2.2,<4", "numpy>=2,<3", "duckdb>=2,<3", "streamlit>=1.45,<2", "plotly>=7,<8", "openpyxl>=3.1,<4", "reportlab>=5,<6", "matplotlib>=3.9,<4"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "ruff>=0.11,<1", "pypdf>=7,<8", "pillow>=13,<14"]
+
+[project.scripts]
+insightflow = "insightflow.cli:main"
+
+[tool.setuptools]
+packages = ["insightflow"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

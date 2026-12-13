@@ -1,0 +1,87 @@
+{
+  "id": "InsightFlowLocal",
+  "name": "InsightFlow - Verified Retail Reporting",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 24
+            }
+          ]
+        }
+      },
+      "id": "schedule",
+      "name": "Optional daily schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        200
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8765/run",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"dataset\": \"orders_dirty.csv\", \"currency\": \"ILS\"}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "report",
+      "name": "Validate clean analyze and report",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        300,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Validate clean analyze and report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Optional daily schedule": {
+      "main": [
+        [
+          {
+            "node": "Validate clean analyze and report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
