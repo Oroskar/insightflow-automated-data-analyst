@@ -1,9 +1,13 @@
 {
   "date": "2026-12-13",
-  "source": "Independent clone of audited local main branch; remote source push awaiting authentication",
+  "source": "Anonymous HTTPS clone of the public GitHub repository",
+  "repository": "https://github.com/Oroskar/insightflow-automated-data-analyst",
+  "validated_commit": "c6fa1ff1c503f9c56a26402a9ebd4d6d1a810c22",
   "isolated_environment": true,
+  "installer": "python -m venv followed by python -m pip install -r requirements.txt",
   "pinned_dependencies_installed": 50,
-  "tests": "78 passed in 24.33s",
+  "pip_check": "No broken requirements found",
+  "tests": "78 passed in 20.73s",
   "ruff_lint": "passed",
   "ruff_format": "passed",
   "streamlit_browser_metrics": [
@@ -13,7 +17,10 @@
     "5.0%"
   ],
   "dirty_pipeline": "success",
-  "dirty_pipeline_seconds": 2.7095,
-  "remote_clone_verified": false,
-  "github_actions_verified": false
+  "dirty_pipeline_seconds": 2.557,
+  "remote_clone_verified": true,
+  "github_actions_verified": true,
+  "github_actions_url": "https://github.com/Oroskar/insightflow-automated-data-analyst/actions/runs/49149039138",
+  "github_actions_tests": "78 passed in 19.43s",
+  "notes": "Later verification-documentation commits do not change the validated application or dependency files."
 }

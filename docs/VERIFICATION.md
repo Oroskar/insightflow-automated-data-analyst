@@ -27,7 +27,7 @@ Latest saved full run: **78 passed in 8.96s**. Raw pytest output: [test-results.
 | n8n import and execution | Imported into isolated temporary profile, then `n8n execute --id InsightFlowLocal` completed successfully; actual receipt in automation/execution_evidence.json |
 | Browser screenshots | Captured overview, dirty-data audit, customer analysis, SQL and report screens |
 | Performance | Three measured trials each for 1k, 10k and 50k lines; raw trials in benchmarks.json |
-| Public repository / GitHub Actions | **Public repository and topics created. Source push blocked by missing GitHub workflow OAuth scope; CI and remote-clone validation remain pending authentication.** |
+| Public repository / GitHub Actions | **Public main branch verified without browser sign-in. Requested topics present. GitHub Actions succeeded: 78 tests in 19.43 seconds, dependency installation and Ruff checks passed. Anonymous public clone installed and ran successfully.** |
 
 ## Optional local AI
 
@@ -40,6 +40,17 @@ Benchmarks measure in-memory cleaning and dashboard SQL queries only, excluding 
 
 ## Additional publication checks
 
-A separate clone of the audited **local** Git snapshot installed all 50 pinned dependencies in a new isolated environment. It passed 78 tests in 24.33 seconds, Ruff lint and formatting. Its Streamlit server was launched on a temporary localhost port and the browser showed the expected calculated metrics. Its dirty-data CLI run succeeded and generated both reports in 2.7095 seconds. This is a local-snapshot validation, not yet a claim about cloning the published remote.
+A separate clone of the audited **local** Git snapshot installed all 50 pinned dependencies in a new isolated environment. It passed 78 tests in 24.33 seconds, Ruff lint and formatting. Its Streamlit server was launched on a temporary localhost port and the browser showed the expected calculated metrics. Its dirty-data CLI run succeeded and generated both reports in 2.7095 seconds. This earlier local-snapshot check was followed by the successful public-clone validation below.
 
 The existing Obsidian vault now contains a dedicated InsightFlow archive with 27 Markdown notes, 15 SQL explanations, reports, screenshots and workflow evidence. Hash comparison verified 145 unrelated notes were unchanged. The index was opened and verified in Obsidian reading view.
+
+
+## Public repository, CI and fresh clone
+
+Repository: https://github.com/Oroskar/insightflow-automated-data-analyst. Verified public visibility, main as default branch, all requested topics and anonymous access. The published commit metadata uses GitHub noreply addresses. The public README loaded its real screenshots, GIF and status badges; its Mermaid architecture diagram rendered successfully in the browser.
+
+GitHub Actions run: https://github.com/Oroskar/insightflow-automated-data-analyst/actions/runs/49149039138 (success). Its logs show 78 tests passed in 19.43 seconds and both Ruff checks passed after dependency installation.
+
+An anonymous HTTPS clone of commit `c6fa1ff1c503f9c56a26402a9ebd4d6d1a810c22` was installed using the README's standard venv and pip commands. All 50 pinned dependencies installed, `pip check` found no broken requirements, 78 tests passed in 20.73 seconds and both Ruff checks passed. The cloned Streamlit application was launched on a temporary localhost port and inspected in the actual browser. Its executive metrics matched the reference demo. A dirty-data CLI run succeeded and generated Excel/PDF reports in 2.557 seconds. Temporary verification servers were stopped after checking. Exact evidence: [installation-validation.json](installation-validation.json), [public-clone-test-results.txt](public-clone-test-results.txt) and [github-actions-evidence.json](github-actions-evidence.json).
+
+The final verification-documentation commit contains these observed results; it does not change the application implementation or dependencies. Its live status is available through the README's workflow badge.

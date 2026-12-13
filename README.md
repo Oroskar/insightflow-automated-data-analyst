@@ -180,4 +180,4 @@ docs/                  KPI contract, sources, verification and benchmark evidenc
 
 Code and synthetic data: MIT, © 2026 Or Oskar. UCI source and adapted real sample: CC BY 4.0 with attribution, detailed in [DATA_SOURCES.md](docs/DATA_SOURCES.md).
 
-Local validation on 13 December 2026: **78 tests passed**, Ruff lint passed and formatting passed. The live workflow badge above reports GitHub Actions status. See [verification evidence](docs/VERIFICATION.md) for the latest observed results.
+Validation on 13 December 2026: **78 tests passed on GitHub Actions**, Ruff lint and formatting passed. A fresh anonymous public clone installed all pinned dependencies, passed 78 tests and launched successfully in the browser. [CI run](https://github.com/Oroskar/insightflow-automated-data-analyst/actions/runs/49149039138) · [Full verification evidence](docs/VERIFICATION.md).
