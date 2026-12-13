@@ -21,7 +21,7 @@ st.markdown(
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
 html,body,[class*="css"],.stApp {font-family:'DM Sans',sans-serif}
 h1,h2,h3 {font-family:'Manrope',sans-serif!important;letter-spacing:-.045em}
-.block-container {padding:2.1rem 2.8rem 3rem;max-width:1600px}
+.block-container {padding:4rem 2.8rem 3rem;max-width:1600px}
 [data-testid="stSidebar"] {background:#142D3E;border-right:0}
 [data-testid="stSidebar"] * {color:#D7E6EF}
 [data-testid="stSidebar"] [role="combobox"] {color:#172C3E!important}

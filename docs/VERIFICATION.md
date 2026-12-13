@@ -4,7 +4,7 @@ Date: 13 December 2026. Host: Apple Silicon macOS, Python 3.12.16. See the exact
 
 ## Automated checks
 
-Latest saved full run: **78 passed in 8.75 seconds**. Raw pytest output: [test-results.txt](test-results.txt). Ruff lint passed and all Python files passed the format check. The suite includes all eight Streamlit pages, category and date recalculation, real/dirty demo profit availability, report generation, every portfolio SQL query and the manually calculated 330-revenue / 180-profit reference.
+Latest saved full run: **78 passed in 8.96s**. Raw pytest output: [test-results.txt](test-results.txt). Ruff lint passed and all Python files passed the format check. The suite includes all eight Streamlit pages, category and date recalculation, real/dirty demo profit availability, report generation, every portfolio SQL query and the manually calculated 330-revenue / 180-profit reference.
 
 ## Final functional checks
 
