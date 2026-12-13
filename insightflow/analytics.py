@@ -17,14 +17,21 @@ def connect(frame):
     db.execute("""CREATE TABLE sales AS
         SELECT *, quantity * unit_price AS list_revenue,
           quantity * unit_price * (1-discount) AS booked_revenue,
-          CASE WHEN returned THEN 0 ELSE quantity * unit_price * (1-discount) END AS revenue,
-          CASE WHEN returned THEN 0 ELSE quantity * unit_cost END AS cost,
-          CASE WHEN returned THEN 0 ELSE quantity * (unit_price * (1-discount)-unit_cost) END AS profit
+          NOT (returned AND return_mode='refund_event') AS purchase,
+          CASE WHEN returned AND return_mode='refund_event' THEN -quantity * unit_price * (1-discount)
+               WHEN returned THEN 0 ELSE quantity * unit_price * (1-discount) END AS revenue,
+          CASE WHEN returned AND return_mode='refund_event' THEN -quantity * unit_cost
+               WHEN returned THEN 0 ELSE quantity * unit_cost END AS cost,
+          CASE WHEN returned AND return_mode='refund_event' THEN -quantity * (unit_price * (1-discount)-unit_cost)
+               WHEN returned THEN 0 ELSE quantity * (unit_price * (1-discount)-unit_cost) END AS profit
         FROM input_frame""")
     db.unregister("input_frame")
-    db.execute("""CREATE TABLE customers AS SELECT customer_id, min(order_date) first_order,
-        max(order_date) last_order, count(DISTINCT order_id) frequency,
-        sum(revenue) monetary FROM sales WHERE customer_id IS NOT NULL GROUP BY customer_id""")
+    db.execute("""CREATE TABLE customers AS SELECT customer_id,
+        min(order_date) FILTER(WHERE purchase) first_order,
+        max(order_date) FILTER(WHERE purchase) last_order,
+        count(DISTINCT order_id) FILTER(WHERE purchase) frequency,
+        sum(revenue) monetary FROM sales WHERE customer_id IS NOT NULL GROUP BY customer_id
+        HAVING count(*) FILTER(WHERE purchase)>0""")
     db.execute("SET enable_external_access=false")
     db.execute("SET lock_configuration=true")
     return db

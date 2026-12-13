@@ -1,0 +1,33 @@
+{
+  "run_id": "20261213T104204-11db418e",
+  "started_at": "2026-12-13T10:42:04.372585+00:00",
+  "dataset": "orders_clean.csv",
+  "currency": "ILS",
+  "source": "Synthetic demo (seed 42)",
+  "sha256": "e5fedc23ef758ce8d22c7285362e83015b2cdedc21dfdd2eff322b094a11fa49",
+  "status": "success",
+  "quality": {
+    "input_rows": 4826,
+    "accepted_rows": 4826,
+    "quarantined_rows": 0,
+    "duplicate_rows": 0,
+    "flagged_rows": 0,
+    "missing_cells_before": 0,
+    "missing_cells_after": 0
+  },
+  "kpis": {
+    "revenue": 1652954.499999999,
+    "orders": 2400.0,
+    "customers": 757.0,
+    "gross_profit": 942660.5000000005,
+    "margin": 0.570288232374213,
+    "aov": 688.7310416666663,
+    "return_rate": 0.04957165432920236,
+    "repeat_rate": 0.8494055482166446,
+    "customer_coverage": 1.0,
+    "cost_coverage": 1.0
+  },
+  "output": "reports/samples/20261213T104204-11db418e",
+  "finished_at": "2026-12-13T10:42:06.931296+00:00",
+  "duration_seconds": 2.5583
+}

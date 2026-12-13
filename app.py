@@ -13,6 +13,7 @@ from insightflow.insights import insights, ollama_explanations
 from insightflow.pipeline import OPTIONAL, REQUIRED, clean_data, read_upload
 from insightflow.reports import excel_report, pdf_report
 
+px.defaults.color_discrete_sequence = ["#0E8476", "#3D7599", "#E6AE58", "#7F82AB"]
 ROOT = Path(__file__).parent
 st.set_page_config(page_title="InsightFlow | Retail intelligence", page_icon="◈", layout="wide")
 st.markdown(
@@ -23,13 +24,13 @@ h1,h2,h3 {font-family:'Manrope',sans-serif!important;letter-spacing:-.045em}
 .block-container {padding:2.1rem 2.8rem 3rem;max-width:1600px}
 [data-testid="stSidebar"] {background:#142D3E;border-right:0}
 [data-testid="stSidebar"] * {color:#D7E6EF}
-[data-testid="stSidebar"] [data-baseweb="select"] * {color:#172C3E}
+[data-testid="stSidebar"] [role="combobox"] {color:#172C3E!important}
 [data-testid="stSidebar"] label {font-size:14px}
 [data-testid="stSidebar"] hr {border-color:#355061}
 [data-testid="stSidebar"] .stRadio label {padding:8px 4px}
 [data-testid="stMetric"] {background:#fff;border:1px solid #DFE7EC;border-radius:14px;padding:20px 22px;min-height:126px}
 [data-testid="stMetricLabel"] {color:#687E8E;font-size:13px}
-[data-testid="stMetricValue"] {font-family:'Manrope',sans-serif;font-size:30px;font-weight:800;color:#173448}
+[data-testid="stMetricValue"] {font-family:'Manrope',sans-serif;font-size:23px;font-weight:800;color:#173448}
 [data-testid="stVerticalBlockBorderWrapper"] {border-radius:14px}
 .eyebrow {color:#728694;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
 .hero {background:linear-gradient(115deg,#163B48,#115F61);border-radius:18px;padding:28px 32px;color:white;margin:20px 0 24px;position:relative}
@@ -60,7 +61,6 @@ PAGES = [
 ]
 
 
-@st.cache_data
 def load_demo(name):
     path = ROOT / (
         "data/real/uci_orders.csv"
@@ -72,7 +72,6 @@ def load_demo(name):
     return read_upload(path.read_bytes(), path.name)
 
 
-@st.cache_data
 def processed(raw):
     result = clean_data(raw)
     return result, analyze(result.clean)
@@ -163,12 +162,17 @@ if (
     ]
     and not data.empty
 ):
-    c1, c2, c3 = st.columns([2, 2, 3])
+    c1, c2, c3 = st.columns([3, 2, 2])
     dates = c1.date_input(
-        "Date range", (data.order_date.min().date(), data.order_date.max().date())
+        "Date range",
+        (data.order_date.min().date(), data.order_date.max().date()),
+        key="date_" + source,
     )
     categories = c2.multiselect(
-        "Categories", sorted(data.category.unique()), placeholder="All categories"
+        "Categories",
+        sorted(data.category.unique()),
+        placeholder="All categories",
+        key="category_" + source,
     )
     with c3:
         st.caption(f"SOURCE: {source}")
@@ -184,10 +188,19 @@ if (
     )
 a = analyze(filtered)
 k = a["kpis"]
+
+
 def money(x):
-    return "Unavailable" if x is None else f"{currency} {x:,.0f}"
+    if x is None:
+        return "Unavailable"
+    if abs(x) >= 1000000:
+        return f"{currency} {x / 1000000:.2f}M"
+    return f"{currency} {x:,.0f}"
+
+
 def pct(x):
     return "Unavailable" if x is None else f"{x:.1%}"
+
 
 if page == "Executive Overview":
     st.markdown(
@@ -232,7 +245,7 @@ elif page == "Data Upload":
         st.write("Required: " + ", ".join(REQUIRED))
         st.write("Optional: " + ", ".join(OPTIONAL))
         st.caption(
-            "quantity: positive whole units; unit_price: before discount; discount: fraction 0–1; returned: true/false for a fully returned line. Dates: ISO 8601. IDs: text. One currency per dataset. Costs are per unit. No partial returns."
+            "quantity: positive whole units; unit_price: before discount; discount: fraction 0–1; returned: true/false for a fully returned line. Dates: ISO 8601. IDs: text. One currency per dataset. Costs are per unit. No partial returns. Optional return_mode: line_status (default) or refund_event for separate credits. ISO timestamps use UTC dates."
         )
     file = st.file_uploader("Upload CSV or Excel", type=["csv", "xlsx"])
     upload_currency = st.selectbox("Dataset currency", ["ILS", "GBP", "USD", "EUR"])
@@ -417,7 +430,7 @@ elif page == "AI Insights":
         st.caption(
             "Ollama selects concise or detailed wording from approved evidence-based explanations. It cannot insert generated facts into the report. Install a local model yourself; no paid API is used."
         )
-        model = st.text_input("Installed model name", "llama3.2:3b")
+        model = st.text_input("Installed model name", "llama3.2:latest")
         if st.button("Use local model"):
             try:
                 with st.spinner("Requesting local presentation choices…"):
@@ -431,7 +444,7 @@ elif page == "AI Insights":
 elif page == "Reports & Automation":
     st.subheader("Your management briefing, ready to share")
     st.caption(
-        "Reports use the current dashboard selection. Original inputs and the full quality log remain attached; cleaned rows and KPIs use the filtered selection."
+        "Reports use the current selection. Excel includes the full input quality log and exclusions; cleaned rows and KPIs use the filtered selection. Original uploads remain downloadable from Data Upload."
     )
     if st.button("Generate management reports", type="primary"):
         from dataclasses import replace

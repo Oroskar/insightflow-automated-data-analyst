@@ -59,6 +59,8 @@ def dirty(frame):
     d.loc[6, "unit_cost"] = "unknown"
     d.loc[7, "category"] = "  HOME  "
     d.loc[8, "unit_price"] = 50000
+    d.loc[120, "unit_cost"] = "unknown"
+    d.loc[d.order_id.eq(d.loc[100, "order_id"]), "customer_id"] = None
     conflict = d.iloc[[9]].copy()
     conflict["quantity"] = 99
     return pd.concat([d, d.iloc[[10, 11]], conflict], ignore_index=True)

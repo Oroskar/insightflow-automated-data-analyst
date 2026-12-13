@@ -14,7 +14,15 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from reportlab.lib import colors
 from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.lib.units import inch
-from reportlab.platypus import Image, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+from reportlab.platypus import (
+    Image,
+    PageBreak,
+    Paragraph,
+    SimpleDocTemplate,
+    Spacer,
+    Table,
+    TableStyle,
+)
 
 from insightflow.insights import insights
 
@@ -45,7 +53,9 @@ def excel_report(result, analytics, currency="ILS", source="Synthetic demo"):
         "Cleaned Data": result.clean,
         "KPI Tables": pd.DataFrame([analytics["kpis"]]),
         "Categories": analytics["categories"],
-        "Monthly Performance": analytics["monthly"],
+        "Monthly Performance": analytics["monthly"].assign(
+            month=analytics["monthly"].month.dt.strftime("%Y-%m")
+        ),
         "Data Quality": result.findings,
         "Quarantine": result.quarantine,
     }
@@ -98,6 +108,14 @@ def excel_report(result, analytics, currency="ILS", source="Synthetic demo"):
     summary = wb["Executive Summary"]
     summary.column_dimensions["C"].width = 58
     summary.freeze_panes = None
+    for i, key in enumerate(["Source", "Currency", "Scope", *analytics["kpis"]], 6):
+        if any(word in key for word in ["margin", "rate", "coverage"]):
+            summary.cell(i, 3).number_format = "0.0%"
+        if key in ["orders", "customers"]:
+            summary.cell(i, 3).number_format = "#,##0"
+    for ws in wb:
+        for cell in ws[5][1:]:
+            cell.alignment = Alignment(horizontal="center", vertical="center")
     chart = BarChart()
     chart.title = f"Monthly net revenue ({currency})"
     monthly = wb["Monthly Performance"]
@@ -107,6 +125,8 @@ def excel_report(result, analytics, currency="ILS", source="Synthetic demo"):
         )
         chart.set_categories(Reference(monthly, min_col=2, min_row=6, max_row=monthly.max_row))
         chart.width, chart.height = 22, 10
+        chart.series[0].graphicalProperties.solidFill = "0E8476"
+        chart.legend = None
         summary.add_chart(chart, "E5")
     out = BytesIO()
     wb.save(out)
@@ -127,7 +147,7 @@ def pdf_report(result, analytics, currency="ILS", source="Synthetic demo"):
         Paragraph("Management report | Retail performance", styles["Heading2"]),
         Paragraph(escape(f"Source: {source} | Currency: {currency}"), styles["BodyText"]),
         Paragraph(
-            "Revenue excludes fully returned lines. Costs must be complete for profit. "
+            "Returned line statuses contribute zero revenue; separate refund events subtract revenue. Costs must be complete for profit. "
             "Comparisons include boundary months, which may be partial.",
             styles["BodyText"],
         ),
@@ -185,22 +205,39 @@ def pdf_report(result, analytics, currency="ILS", source="Synthetic demo"):
     story.extend(
         [
             Image(png, width=7 * inch, height=2.45 * inch),
+            PageBreak(),
             Paragraph("Signals and recommended next steps", styles["Heading2"]),
         ]
     )
     for item in insights(analytics)[:4]:
         story.append(Paragraph(escape(item["title"]), styles["Heading3"]))
         story.append(Paragraph(escape(item["recommendation"]), styles["BodyText"]))
-        story.append(Paragraph(escape("Evidence: " + str(item["evidence"])), styles["BodyText"]))
+        evidence = []
+        for label, value in item["evidence"].items():
+            if isinstance(value, (int, float)):
+                value = (
+                    f"{value:.1%}"
+                    if any(x in label for x in ["rate", "margin", "pct"])
+                    else f"{value:,.2f}"
+                )
+            evidence.append(f"{label.replace('_', ' ').capitalize()}: {value}")
+        story.append(Paragraph(escape("Evidence: " + "; ".join(evidence)), styles["BodyText"]))
     story.extend(
         [
             Spacer(1, 12),
             Paragraph("Data quality and interpretation", styles["Heading2"]),
-            Paragraph(escape(str(result.summary)), styles["BodyText"]),
+            Paragraph(
+                escape(
+                    "Input lines: {input_rows:,}. Accepted: {accepted_rows:,}. Quarantined: {quarantined_rows:,}. Duplicate copies excluded: {duplicate_rows:,}. Rows with findings: {flagged_rows:,}.".format(
+                        **result.summary
+                    )
+                ),
+                styles["BodyText"],
+            ),
             Paragraph(
                 "No causal conclusions are inferred. RFM uses fixed, documented thresholds. "
-                "Customer metrics exclude unknown IDs. Original inputs and excluded rows remain "
-                "available in the execution folder. Real UCI data has no cost, category or channel "
+                "Customer metrics exclude unknown IDs. CLI runs preserve originals and exclusions beside reports. "
+                "Dashboard uploads remain downloadable from Data Upload. Real UCI data has no cost, category or channel "
                 "fields; profit is unavailable and return share describes recorded events.",
                 styles["BodyText"],
             ),

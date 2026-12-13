@@ -1,0 +1,41 @@
+[
+  {
+    "title": "Revenue changed materially",
+    "evidence": {
+      "previous_revenue": 72066.69999999997,
+      "latest_revenue": 87356.00000000001,
+      "change_pct": 0.21215485099220666
+    },
+    "recommendation": "Check period completeness, order volume and channel mix before attributing a cause.",
+    "rule": "Absolute month-over-month change >= 10%; boundary months may be partial"
+  },
+  {
+    "title": "Return activity increased",
+    "evidence": {
+      "previous_rate": 0.017094017094017096,
+      "latest_rate": 0.05817610062893082
+    },
+    "recommendation": "Inspect product-level returns and validate the return recording process.",
+    "rule": "Returned-unit share rose by > 2 percentage points"
+  },
+  {
+    "title": "Product revenue below peer median",
+    "evidence": {
+      "product_id": "P06",
+      "revenue": 72912.20000000001,
+      "peer_median": 185897.90000000008
+    },
+    "recommendation": "Check availability and selling days before changing assortment.",
+    "rule": "Product revenue < 50% of observed product median"
+  },
+  {
+    "title": "Unusual daily sales",
+    "evidence": {
+      "date": "2025-09-26 00:00:00",
+      "revenue": 7778.999999999999,
+      "prior_7_day_mean": 2566.828571428571
+    },
+    "recommendation": "Review source records and calendar effects. This rule does not establish a cause.",
+    "rule": "At least 7 observed days; > 3 prior standard deviations (floor 1)"
+  }
+]

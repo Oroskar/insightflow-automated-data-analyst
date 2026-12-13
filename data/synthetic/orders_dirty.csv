@@ -99,8 +99,8 @@ L000047-0,O000047,2025-05-03,C00640,P07,Canvas Backpack,Accessories,Marketplace,
 L000047-1,O000047,2025-05-03,C00640,P04,Linen Throw,Home,Marketplace,Central,1,189.0,78.0,0.0,False
 L000047-2,O000047,2025-05-03,C00640,P05,Travel Pouch,Accessories,Marketplace,Central,3,69.0,22.0,0.0,False
 L000048-0,O000048,2024-11-23,C00125,P01,Everyday Tote,Accessories,Store,Central,2,89.0,31.0,0.1,False
-L000049-0,O000049,2025-07-01,C00489,P01,Everyday Tote,Accessories,Online,Central,1,89.0,31.0,0.1,False
-L000049-1,O000049,2025-07-01,C00489,P04,Linen Throw,Home,Online,Central,1,189.0,78.0,0.0,False
+L000049-0,O000049,2025-07-01,,P01,Everyday Tote,Accessories,Online,Central,1,89.0,31.0,0.1,False
+L000049-1,O000049,2025-07-01,,P04,Linen Throw,Home,Online,Central,1,189.0,78.0,0.0,False
 L000050-0,O000050,2024-10-01,C00784,P03,Desk Lamp,Home,Online,South,3,249.0,113.0,0.0,False
 L000050-1,O000050,2024-10-01,C00784,P02,Studio Bottle,Lifestyle,Online,South,4,119.0,42.0,0.0,False
 L000050-2,O000050,2024-10-01,C00784,P05,Travel Pouch,Accessories,Online,South,3,69.0,22.0,0.0,False
@@ -119,7 +119,7 @@ L000058-0,O000058,2025-06-01,C00123,P05,Travel Pouch,Accessories,Store,South,2,6
 L000059-0,O000059,2024-11-24,C00617,P02,Studio Bottle,Lifestyle,Online,Jerusalem,3,119.0,42.0,0.0,False
 L000059-1,O000059,2024-11-24,C00617,P03,Desk Lamp,Home,Online,Jerusalem,1,249.0,113.0,0.0,False
 L000059-2,O000059,2024-11-24,C00617,P04,Linen Throw,Home,Online,Jerusalem,1,189.0,78.0,0.0,False
-L000060-0,O000060,2025-11-02,C00791,P07,Canvas Backpack,Accessories,Online,Central,4,279.0,124.0,0.0,False
+L000060-0,O000060,2025-11-02,C00791,P07,Canvas Backpack,Accessories,Online,Central,4,279.0,unknown,0.0,False
 L000060-1,O000060,2025-11-02,C00791,P07,Canvas Backpack,Accessories,Online,Central,2,279.0,124.0,0.0,False
 L000060-2,O000060,2025-11-02,C00791,P01,Everyday Tote,Accessories,Online,Central,2,89.0,31.0,0.0,False
 L000061-0,O000061,2024-08-11,C00145,P06,Ceramic Mug,Lifestyle,Marketplace,Jerusalem,1,59.0,19.0,0.0,False

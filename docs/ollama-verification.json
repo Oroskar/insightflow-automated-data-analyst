@@ -1,0 +1,11 @@
+{
+  "model": "llama3.2:latest",
+  "status": "success",
+  "verified_insight_count": 4,
+  "approved_explanations": [
+    "Check period completeness, order volume and channel mix before attributing a cause.",
+    "Return activity increased. Inspect product-level returns and validate the return recording process. Evidence rule: Returned-unit share rose by > 2 percentage points.",
+    "Product revenue below peer median. Check availability and selling days before changing assortment. Evidence rule: Product revenue < 50% of observed product median.",
+    "Unusual daily sales. Review source records and calendar effects. This rule does not establish a cause. Evidence rule: At least 7 observed days; > 3 prior standard deviations (floor 1)."
+  ]
+}

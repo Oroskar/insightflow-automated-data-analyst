@@ -16,7 +16,15 @@ REQUIRED = [
     "discount",
     "returned",
 ]
-OPTIONAL = ["customer_id", "product_name", "category", "region", "channel", "unit_cost"]
+OPTIONAL = [
+    "customer_id",
+    "product_name",
+    "category",
+    "region",
+    "channel",
+    "unit_cost",
+    "return_mode",
+]
 
 
 @dataclass
@@ -35,12 +43,12 @@ def read_upload(content: bytes, name: str) -> pd.DataFrame:
         if name.lower().endswith(".csv"):
             result = pd.read_csv(
                 BytesIO(content),
-                dtype={"line_id": str, "order_id": str, "customer_id": str, "product_id": str},
+                dtype=str,
             )
         elif name.lower().endswith(".xlsx"):
             result = pd.read_excel(
                 BytesIO(content),
-                dtype={"line_id": str, "order_id": str, "customer_id": str, "product_id": str},
+                dtype=str,
             )
         else:
             raise ValueError("Use a CSV or XLSX file.")
@@ -79,7 +87,16 @@ def clean_data(raw: pd.DataFrame) -> CleanResult:
 
     for col in OPTIONAL:
         if col not in d:
-            d[col] = np.nan if col == "unit_cost" else pd.NA
+            d[col] = (
+                "line_status" if col == "return_mode" else np.nan if col == "unit_cost" else pd.NA
+            )
+    d["return_mode"] = d.return_mode.astype("string").str.strip().str.lower()
+    flag(
+        ~d.return_mode.isin(["line_status", "refund_event"]),
+        "return_mode",
+        "Use line_status or refund_event",
+        "quarantine",
+    )
     for col in [
         "line_id",
         "order_id",
@@ -103,7 +120,9 @@ def clean_data(raw: pd.DataFrame) -> CleanResult:
         d[col] = after
     for col in ["line_id", "order_id", "product_id"]:
         flag(d[col].isna(), col, "Required identifier missing", "quarantine")
-    parsed = pd.to_datetime(d.order_date, errors="coerce", format="mixed", utc=True)
+    date_text = d.order_date.astype("string")
+    iso = date_text.str.match(r"^\d{4}-\d{2}-\d{2}([ T].*)?$").fillna(False)
+    parsed = pd.to_datetime(date_text.where(iso), errors="coerce", format="mixed", utc=True)
     d["order_date"] = parsed.dt.tz_convert(None).dt.normalize()
     flag(d.order_date.isna(), "order_date", "Invalid or missing ISO date", "quarantine")
     for col in ["quantity", "unit_price", "discount", "unit_cost"]:

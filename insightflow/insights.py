@@ -94,7 +94,7 @@ def insights(a):
     return result
 
 
-def ollama_explanations(verified, model="llama3.2:3b"):
+def ollama_explanations(verified, model="llama3.2:latest"):
     """Use local AI only to choose a concise or detailed approved explanation.
 
     The model cannot insert numbers, facts or unverified prose into the UI.
@@ -107,7 +107,25 @@ def ollama_explanations(verified, model="llama3.2:3b"):
     request = Request(
         "http://127.0.0.1:11434/api/generate",
         data=json.dumps(
-            {"model": model, "prompt": json.dumps(prompt), "stream": False, "format": "json"}
+            {
+                "model": model,
+                "prompt": json.dumps(prompt),
+                "stream": False,
+                "options": {"temperature": 0},
+                "format": {
+                    "type": "object",
+                    "properties": {
+                        "choices": {
+                            "type": "array",
+                            "items": {"type": "string", "enum": ["concise", "detailed"]},
+                            "minItems": len(verified),
+                            "maxItems": len(verified),
+                        }
+                    },
+                    "required": ["choices"],
+                    "additionalProperties": False,
+                },
+            }
         ).encode(),
         headers={"Content-Type": "application/json"},
     )

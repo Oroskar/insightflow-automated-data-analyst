@@ -1,7 +1,7 @@
 -- Business question: How does net revenue change across calendar months?
 WITH monthly AS (
  SELECT date_trunc('month',order_date)::DATE AS month, sum(revenue) revenue,
- count(DISTINCT order_id) orders, count(DISTINCT customer_id) customer_count,
+ count(DISTINCT order_id) FILTER(WHERE purchase) orders, count(DISTINCT customer_id) FILTER(WHERE purchase) customer_count,
  CASE WHEN count(*) FILTER(WHERE unit_cost IS NULL)=0 THEN sum(profit)/nullif(sum(revenue),0) END margin,
  sum(CASE WHEN returned THEN quantity ELSE 0 END)/nullif(sum(quantity),0) return_rate
  FROM sales GROUP BY 1), calendar AS (

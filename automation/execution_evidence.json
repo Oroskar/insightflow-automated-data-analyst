@@ -1,0 +1,40 @@
+{
+  "n8n_version": "2.49.8",
+  "status": "success",
+  "finished": true,
+  "startedAt": "2026-12-13T10:42:04.835Z",
+  "stoppedAt": "2026-12-13T10:42:07.421Z",
+  "pipeline_receipt": {
+    "run_id": "20261213T104204-1d1bd017",
+    "started_at": "2026-12-13T10:42:04.848768+00:00",
+    "dataset": "orders_dirty.csv",
+    "currency": "ILS",
+    "source": "orders_dirty.csv",
+    "sha256": "a7da4536b16ec0ff14b4277f7d94546bd8ccb3efb6fdf4825e545f1a8be472c2",
+    "status": "success",
+    "quality": {
+      "input_rows": 4829,
+      "accepted_rows": 4817,
+      "quarantined_rows": 10,
+      "duplicate_rows": 2,
+      "flagged_rows": 16,
+      "missing_cells_before": 4,
+      "missing_cells_after": 3
+    },
+    "kpis": {
+      "revenue": 1699463.4999999995,
+      "orders": 2397,
+      "customers": 757,
+      "gross_profit": null,
+      "margin": null,
+      "aov": 708.9960367125572,
+      "return_rate": 0.049674945824304054,
+      "repeat_rate": 0.8467635402906208,
+      "customer_coverage": 0.9995848038198049,
+      "cost_coverage": 0.9997924019099025
+    },
+    "output": "runtime/20261213T104204-1d1bd017",
+    "finished_at": "2026-12-13T10:42:07.415208+00:00",
+    "duration_seconds": 2.566
+  }
+}

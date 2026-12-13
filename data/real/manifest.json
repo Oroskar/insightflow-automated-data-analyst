@@ -10,5 +10,5 @@
   "seed": 42,
   "archive_sha256": "f5385cbb54bbebf7196389109c6b0621faab0c304e3702548165e71c84aede8b",
   "sampling": "Random sample of 1,000 invoice identifiers; all their lines retained. Not representative by design.",
-  "adapter": "Absolute quantity; negative source quantity marks a return event. Listed UnitPrice used as observed price with no additional discount. No invented cost/category/channel. GBP."
+  "adapter": "Absolute quantity; negative source quantity marks a return event. Listed UnitPrice used as observed price with no additional discount. No invented cost/category/channel. GBP. Return events use refund_event: subtract revenue, exclude credit-only documents from purchase frequency."
 }
