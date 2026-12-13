@@ -27,7 +27,7 @@ Latest saved full run: **78 passed in 8.96s**. Raw pytest output: [test-results.
 | n8n import and execution | Imported into isolated temporary profile, then `n8n execute --id InsightFlowLocal` completed successfully; actual receipt in automation/execution_evidence.json |
 | Browser screenshots | Captured overview, dirty-data audit, customer analysis, SQL and report screens |
 | Performance | Three measured trials each for 1k, 10k and 50k lines; raw trials in benchmarks.json |
-| Public repository / GitHub Actions | **Pending explicit publication approval. No push or CI success is claimed.** |
+| Public repository / GitHub Actions | **Public repository and topics created. Source push blocked by missing GitHub workflow OAuth scope; CI and remote-clone validation remain pending authentication.** |
 
 ## Optional local AI
 
@@ -36,3 +36,10 @@ The installed Ollama model was exercised with synthetic, verified metrics. The i
 ## Limits of this verification
 
 Benchmarks measure in-memory cleaning and dashboard SQL queries only, excluding data generation, reading, reporting and browser rendering. Screenshot files show the real app at capture time. The GIF is a slideshow of real captured application screens, not a continuous recording. Excel was checked through file inspection and rendered previews; a native Excel opening could not be verified through the available UI controls. No account settings, active schedules, paid services or LinkedIn post were created.
+
+
+## Additional publication checks
+
+A separate clone of the audited **local** Git snapshot installed all 50 pinned dependencies in a new isolated environment. It passed 78 tests in 24.33 seconds, Ruff lint and formatting. Its Streamlit server was launched on a temporary localhost port and the browser showed the expected calculated metrics. Its dirty-data CLI run succeeded and generated both reports in 2.7095 seconds. This is a local-snapshot validation, not yet a claim about cloning the published remote.
+
+The existing Obsidian vault now contains a dedicated InsightFlow archive with 27 Markdown notes, 15 SQL explanations, reports, screenshots and workflow evidence. Hash comparison verified 145 unrelated notes were unchanged. The index was opened and verified in Obsidian reading view.
