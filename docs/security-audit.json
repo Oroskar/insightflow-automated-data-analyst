@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-13",
+  "scope": "Files staged for initial public publication and all main-branch historical blobs",
+  "detect_secrets_version": "1.5.0",
+  "credential_findings": 0,
+  "reviewed_high_entropy_findings": [
+    {
+      "file": "automation/execution_evidence.json",
+      "classification": "verified dataset/archive SHA-256 checksum; not a credential"
+    },
+    {
+      "file": "reports/samples/execution.json",
+      "classification": "verified dataset/archive SHA-256 checksum; not a credential"
+    },
+    {
+      "file": "data/real/manifest.json",
+      "classification": "verified dataset/archive SHA-256 checksum; not a credential"
+    }
+  ],
+  "privacy_scan": {
+    "tracked_files": 68,
+    "main_commits": 3,
+    "unique_historical_blobs": 89,
+    "findings": []
+  },
+  "binary_inspection": "XLSX XML members and PDF text/metadata decoded for privacy checks; compressed binary email-like byte sequences excluded as non-text",
+  "git_metadata": "All main-branch author and committer emails use the GitHub noreply address",
+  "excluded": "Local backup refs, runtime, virtual environments, unrelated files and n8n profile are not pushed",
+  "license_verification": {
+    "source": "https://archive.ics.uci.edu/dataset/352/online+retail",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "result": "CC BY 4.0 redistribution and adaptation allowed with attribution; changes documented"
+  }
+}

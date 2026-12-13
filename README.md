@@ -2,9 +2,21 @@
 
 ### Automated Data Analytics & Business Intelligence Platform
 
+[![Tests and lint](https://github.com/Oroskar/insightflow-automated-data-analyst/actions/workflows/ci.yml/badge.svg)](https://github.com/Oroskar/insightflow-automated-data-analyst/actions/workflows/ci.yml)
+![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB)
+![DuckDB SQL](https://img.shields.io/badge/DuckDB-SQL-172C3E)
+[![License MIT](https://img.shields.io/badge/Code-MIT-0E8476)](LICENSE)
+
 **A local retail analytics workspace by Or Oskar.** Upload orders, inspect data quality, explore verified SQL results and generate management reports. Built as a portfolio project for student Data Analyst, BI, Product Analyst and Data Operations roles.
 
+![Retail performance dashboard with live calculated sales metrics](docs/screenshots/sales-analytics.jpg)
+
+<details>
+<summary>View the executive overview</summary>
+
 ![Executive dashboard](docs/screenshots/executive-overview.jpg)
+
+</details>
 
 [60-second demo](#try-it-in-60-seconds) · [KPI definitions](docs/KPI_DEFINITIONS.md) · [SQL portfolio](sql/README.md) · [Sample PDF](reports/samples/management.pdf) · [Sample Excel](reports/samples/management.xlsx)
 
@@ -168,4 +180,4 @@ docs/                  KPI contract, sources, verification and benchmark evidenc
 
 Code and synthetic data: MIT, © 2026 Or Oskar. UCI source and adapted real sample: CC BY 4.0 with attribution, detailed in [DATA_SOURCES.md](docs/DATA_SOURCES.md).
 
-Local validation on 13 December 2026: **78 tests passed**, Ruff lint passed and formatting passed. Public repository publication and GitHub Actions verification are pending explicit approval; no successful remote push is claimed in this local review copy.
+Local validation on 13 December 2026: **78 tests passed**, Ruff lint passed and formatting passed. The live workflow badge above reports GitHub Actions status. See [verification evidence](docs/VERIFICATION.md) for the latest observed results.

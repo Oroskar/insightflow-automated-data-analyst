@@ -1,8 +1,8 @@
-# Proposed public GitHub payload
+# Public GitHub publication scope
 
 Destination: `https://github.com/Oroskar/insightflow-automated-data-analyst` (public).
 
-The proposed publication is limited to this dedicated InsightFlow project:
+The authorized publication is limited to this dedicated InsightFlow project:
 
 - Application code, Python package, dependencies and configuration.
 - Fifteen SQL analytical queries, tests and GitHub Actions configuration.
@@ -14,4 +14,4 @@ The proposed publication is limited to this dedicated InsightFlow project:
 
 Excluded: `.venv`, `runtime`, temporary n8n profile, unrelated projects, original downloaded workbook, credentials, environment secrets and personal files. A repository text scan found no matching GitHub/OpenAI token or private-key patterns. This scan is evidence for review, not a guarantee about all possible secret formats.
 
-Creating the repository and pushing this payload makes it visible to anyone. Publication and remote CI verification are pending explicit user approval after automatic approval review rejected the attempted repository creation.
+This manifest covers technical project material for public distribution. Local working files, personal documents and backup refs are excluded.
