@@ -11,7 +11,8 @@ The authorized publication is limited to this dedicated InsightFlow project:
 - Generated sample Excel/PDF reports based on fictional data.
 - README, license, KPI/source documentation, measured benchmark and verification evidence.
 - Screenshots of this application and a slideshow GIF of those screens.
+- Personal career drafts and interview preparation are excluded from the current public tree.
 
 Excluded: `.venv`, `runtime`, temporary n8n profile, unrelated projects, original downloaded workbook, credentials, environment secrets and personal files. A repository text scan found no matching GitHub/OpenAI token or private-key patterns. This scan is evidence for review, not a guarantee about all possible secret formats.
 
-This manifest covers technical project material for public distribution. Local working files, personal documents and backup refs are excluded.
+Publication scope reviewed on 25 December 2026: technical project material only. Personal career documents have been preserved outside Git and removed from the current branch. Earlier commits still contain those documents; removing historical exposure requires separately approved history rewriting. Local backup refs and private copies must never be pushed.

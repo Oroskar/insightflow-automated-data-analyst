@@ -7,7 +7,7 @@
 ![DuckDB SQL](https://img.shields.io/badge/DuckDB-SQL-172C3E)
 [![License MIT](https://img.shields.io/badge/Code-MIT-0E8476)](LICENSE)
 
-**A local retail analytics workspace by Or Oskar.** Upload orders, inspect data quality, explore verified SQL results and generate management reports. Built as a portfolio project for student Data Analyst, BI, Product Analyst and Data Operations roles.
+**A local retail analytics workspace by Or Oskar.** Upload orders, inspect data quality, explore verified SQL results and generate management reports.
 
 ![Retail performance dashboard with live calculated sales metrics](docs/screenshots/sales-analytics.jpg)
 
@@ -174,7 +174,6 @@ docs/                  KPI contract, sources, verification and benchmark evidenc
 - n8n receives a named local file; there is no folder watcher, external notification or active schedule by default.
 - Uploads are capped at 25 MB / 500,000 rows. Only CSV and first-sheet XLSX inputs are supported.
 - Python floating-point arithmetic is suitable for analytical demonstration, not a financial ledger.
-
 
 ## License
 

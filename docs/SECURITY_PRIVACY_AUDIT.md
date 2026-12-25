@@ -2,6 +2,10 @@
 
 Date: 13 December 2026. Scope: the dedicated InsightFlow project files selected for public publication and the history reachable from its main branch. This is a publication audit for a trusted local portfolio application, not a penetration test or a certification.
 
+## Current privacy status — 25 December 2026
+
+The earlier audit below checked credential patterns but did not exclude personal career material. Interview preparation and career drafts were publicly committed. They have now been removed from the current branch and preserved privately. Earlier commits still expose those documents; this remains open until a separately approved history cleanup. A clean credential scan does not establish that documentation is suitable for publication.
+
 ## Files and Git history
 
 - Scanned tracked code, documentation, data, workflow configuration and main-branch historical blobs for credential formats, personal absolute paths and email addresses.
