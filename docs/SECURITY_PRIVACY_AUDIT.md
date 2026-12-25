@@ -4,7 +4,7 @@ Date: 13 December 2026. Scope: the dedicated InsightFlow project files selected 
 
 ## Current privacy status — 25 December 2026
 
-The earlier audit below checked credential patterns but did not exclude personal career material. Interview preparation and career drafts were publicly committed. They have now been removed from the current branch and preserved privately. Earlier commits still expose those documents; this remains open until a separately approved history cleanup. A clean credential scan does not establish that documentation is suitable for publication.
+Personal career documents were mistakenly included in earlier public commits. A targeted history rewrite on 25 December 2026 removed those documents and their historical navigation links from all advertised repository history. Fresh clones and current anonymous archives verified their absence. Commit messages, authorship, timestamps and legitimate technical material were preserved. Older commit-specific GitHub pages, raw URLs and archives still expose the removed documents and require GitHub-side review; rewriting history cannot recall existing copies. The publication audit below is a historical record, not a declaration of complete privacy clearance.
 
 ## Files and Git history
 
